@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Form,
   FormControl,
@@ -16,6 +17,7 @@ import { useMutation } from "@tanstack/react-query";
 import { LoginUserCredentials } from "@/services/authService";
 import { Loader2 } from "lucide-react";
 import { showToast } from "@/shared/Toast";
+import { getFirebaseAuthErrors } from "@/lib/firebase/auth-errors";
 
 const Login = ({
   setActiveDialog,
@@ -35,11 +37,11 @@ const Login = ({
       });
       navigate("/dashboard");
     },
-    onError: (error) => {
-      console.log("Error here:", error);
+    onError: (error: any) => {
+      const message = getFirebaseAuthErrors(error?.code);
       showToast({
-        title: "Error",
-        description: "Unable to sign user in, please try again",
+        title: "Login failed",
+        description: message,
         status: "error",
       });
     },

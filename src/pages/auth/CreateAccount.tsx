@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Form,
   FormControl,
@@ -16,6 +17,7 @@ import { CreateUserAccount } from "@/services/authService";
 import { Loader2 } from "lucide-react";
 import { showToast } from "@/shared/Toast";
 import { AuthTypes } from "@/types/auth";
+import { getFirebaseAuthErrors } from "@/lib/firebase/auth-errors";
 
 const CreateAccount = ({
   setActiveDialog,
@@ -32,11 +34,11 @@ const CreateAccount = ({
         status: "success",
       });
     },
-    onError: (error) => {
-      console.log(error);
+    onError: (error: any) => {
+      const message = getFirebaseAuthErrors(error?.code);
       showToast({
-        title: "Error",
-        description: "Something went wrong.",
+        title: "Registration Failed",
+        description: message,
         status: "error",
       });
     },
